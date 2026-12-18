@@ -1,7 +1,7 @@
 # Project State — `office-micro-installer` (OMI)
 
 - **Last Updated:** `2026-12-16`
-- **Repository:** `G:\Users\Admin\Desktop\Laptop_Audit_Optimization_Plan\MICROOFFICE\office-micro-installer`
+- **Repository:** `https://github.com/drsamonline/OMI`
 - **Branch:** `master`
 - **Version / Author:** `1.1.0` — Created by **Dr. Sohil Momin** (`https://drsamonline.github.io`) — MIT License
 
