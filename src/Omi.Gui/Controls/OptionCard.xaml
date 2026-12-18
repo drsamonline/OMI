@@ -1,0 +1,35 @@
+<UserControl x:Class="Omi.Gui.Controls.OptionCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="RootCard">
+    <Border CornerRadius="4"
+            BorderThickness="1"
+            BorderBrush="{Binding BoxBorderBrush, ElementName=RootCard}"
+            Background="{Binding BoxBackground, ElementName=RootCard}"
+            Padding="9,7"
+            Margin="0,0,0,6">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="4" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    CornerRadius="1"
+                    Background="{Binding AccentBrush, ElementName=RootCard}"
+                    Margin="0,0,9,0" />
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="{Binding Header, ElementName=RootCard}"
+                           FontSize="12.5"
+                           FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Description, ElementName=RootCard}"
+                           Opacity="0.80"
+                           FontSize="11"
+                           TextWrapping="Wrap"
+                           Margin="0,1,0,5" />
+                <ContentPresenter Content="{Binding CardContent, ElementName=RootCard}" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

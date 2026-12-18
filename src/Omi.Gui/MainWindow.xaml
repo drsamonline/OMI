@@ -1,0 +1,133 @@
+﻿<ui:FluentWindow x:Class="Omi.Gui.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:views="clr-namespace:Omi.Gui.Views"
+                 Title="{Binding ApplicationTitle}"
+                 Width="800"
+                 Height="520"
+                 MinWidth="740"
+                 MinHeight="470"
+                 WindowStartupLocation="CenterScreen"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="None">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Crisp Windows 10 accent strip -->
+        <Border Grid.Row="0" Background="{StaticResource OmiWindowAccentBrush}" />
+
+        <Grid Grid.Row="1">
+            <ui:TitleBar Title="{Binding ApplicationTitle}" Height="30">
+                <ui:TitleBar.Icon>
+                    <ui:SymbolIcon Symbol="Box20" Foreground="{StaticResource OmiBlueBrush}" />
+                </ui:TitleBar.Icon>
+            </ui:TitleBar>
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,142,0">
+                <Path Data="{StaticResource OmiCubeIconGeometry}"
+                      Fill="{StaticResource OmiBlueBrush}"
+                      Width="12"
+                      Height="12"
+                      Stretch="Uniform"
+                      Margin="0,0,6,0"
+                      VerticalAlignment="Center"
+                      ToolTip="office-micro-installer (OMI)" />
+                <CheckBox Content="Developer Mode"
+                          IsChecked="{Binding IsDeveloperMode, Mode=TwoWay}"
+                          FontSize="11"
+                          VerticalAlignment="Center"
+                          ToolTip="Show advanced developer tools: ODT XML Presets, Run Log viewer, internal/Dogfood channels, Dry-Run, Download-Only, and build pinning." />
+            </StackPanel>
+        </Grid>
+
+        <ui:NavigationView x:Name="RootNavigation"
+                           Grid.Row="2"
+                           IsPaneToggleVisible="True"
+                           OpenPaneLength="148"
+                           CompactPaneLength="42"
+                           PaneDisplayMode="Left">
+            <ui:NavigationView.MenuItems>
+                <ui:NavigationViewItem Content="Dashboard"
+                                       ToolTip="System health, Click-to-Run status, Privacy Score, and 1-click audit/hardening."
+                                       TargetPageType="{x:Type views:DashboardView}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:SymbolIcon Symbol="Home24" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="Install"
+                                       ToolTip="Select an Office suite, preset, apps, channel, and privacy level to install."
+                                       TargetPageType="{x:Type views:InstallView}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:SymbolIcon Symbol="ArrowDownload24" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="Modify"
+                                       ToolTip="Add or remove individual Office apps in place, or perform a clean uninstall."
+                                       TargetPageType="{x:Type views:ModifyView}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:SymbolIcon Symbol="Wrench24" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="Telemetry"
+                                       ToolTip="Apply, reapply, or revert Office 16.0 privacy policies, telemetry tasks, and hosts blocks."
+                                       TargetPageType="{x:Type views:TelemetryView}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:SymbolIcon Symbol="Shield24" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="Channels"
+                                       ToolTip="Inspect or switch Click-to-Run update channels and trigger in-place Office updates."
+                                       TargetPageType="{x:Type views:ChannelsView}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:SymbolIcon Symbol="Branch24" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="Presets XML"
+                                       ToolTip="Developer Mode: inspect ODT configuration.xml output and save custom JSON presets."
+                                       Visibility="{Binding IsDeveloperMode, Converter={StaticResource BoolToVis}}"
+                                       TargetPageType="{x:Type views:PresetsView}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:SymbolIcon Symbol="Apps24" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="Run Log"
+                                       ToolTip="Developer Mode: tail the live session log file and open the OMI logs directory."
+                                       Visibility="{Binding IsDeveloperMode, Converter={StaticResource BoolToVis}}"
+                                       TargetPageType="{x:Type views:LogView}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:SymbolIcon Symbol="DocumentText24" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+            </ui:NavigationView.MenuItems>
+
+            <ui:NavigationView.FooterMenuItems>
+                <ui:NavigationViewItem Content="Settings &amp; About"
+                                       ToolTip="Configure theme, download cache, HTTP proxy, Developer Mode, and view attribution."
+                                       TargetPageType="{x:Type views:SettingsView}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:SymbolIcon Symbol="Settings24" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+            </ui:NavigationView.FooterMenuItems>
+        </ui:NavigationView>
+
+        <Border Grid.Row="3"
+                BorderThickness="0,1,0,0"
+                BorderBrush="{StaticResource OmiCardBorderBrush}"
+                Background="{StaticResource OmiCardSurfaceBrush}"
+                Padding="10,3">
+            <DockPanel>
+                <TextBlock Text="{Binding StatusBanner}" FontSize="10.5" Opacity="0.78" DockPanel.Dock="Left" />
+                <TextBlock Text="v1.1.0 • MIT" FontSize="10.5" Opacity="0.65" HorizontalAlignment="Right" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</ui:FluentWindow>

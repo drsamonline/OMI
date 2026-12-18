@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Windows 10 system accent & colorful Metro/Fluent box tokens -->
+    <SolidColorBrush x:Key="OmiWindowAccentBrush"
+                     Color="{Binding Source={x:Static SystemParameters.WindowGlassColor}}" />
+
+    <SolidColorBrush x:Key="OmiBlueBrush" Color="#0078D4" />
+    <SolidColorBrush x:Key="OmiBlueBoxBg" Color="#120078D4" />
+    <SolidColorBrush x:Key="OmiBlueBoxBorder" Color="#550078D4" />
+
+    <SolidColorBrush x:Key="OmiSuccessBrush" Color="#107C41" />
+    <SolidColorBrush x:Key="OmiGreenBoxBg" Color="#12107C41" />
+    <SolidColorBrush x:Key="OmiGreenBoxBorder" Color="#55107C41" />
+
+    <SolidColorBrush x:Key="OmiPurpleBrush" Color="#7719AA" />
+    <SolidColorBrush x:Key="OmiPurpleBoxBg" Color="#127719AA" />
+    <SolidColorBrush x:Key="OmiPurpleBoxBorder" Color="#557719AA" />
+
+    <SolidColorBrush x:Key="OmiTealBrush" Color="#008272" />
+    <SolidColorBrush x:Key="OmiTealBoxBg" Color="#12008272" />
+    <SolidColorBrush x:Key="OmiTealBoxBorder" Color="#55008272" />
+
+    <SolidColorBrush x:Key="OmiWarningBrush" Color="#CA5010" />
+    <SolidColorBrush x:Key="OmiOrangeBoxBg" Color="#14CA5010" />
+    <SolidColorBrush x:Key="OmiOrangeBoxBorder" Color="#5EC85010" />
+
+    <SolidColorBrush x:Key="OmiDangerBrush" Color="#C42B1C" />
+    <SolidColorBrush x:Key="OmiRedBoxBg" Color="#12C42B1C" />
+    <SolidColorBrush x:Key="OmiRedBoxBorder" Color="#55C42B1C" />
+
+    <SolidColorBrush x:Key="OmiCardBorderBrush" Color="#28000000" />
+    <SolidColorBrush x:Key="OmiCardSurfaceBrush" Color="#0C808080" />
+
+    <BooleanToVisibilityConverter x:Key="BoolToVis" />
+</ResourceDictionary>

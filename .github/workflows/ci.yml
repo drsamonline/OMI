@@ -1,0 +1,29 @@
+name: OMI Build & Test
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build Release (TreatWarningsAsErrors)
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Run unit & CLI tests
+        run: dotnet test --configuration Release --no-build --verbosity normal

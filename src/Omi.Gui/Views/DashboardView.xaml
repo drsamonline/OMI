@@ -1,0 +1,133 @@
+<Page x:Class="Omi.Gui.Views.DashboardView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:Omi.Gui.Controls"
+      Title="Dashboard">
+    <ScrollViewer Padding="10">
+        <StackPanel>
+            <DockPanel Margin="0,0,0,8">
+                <TextBlock Text="Dashboard &amp; Deep Audit" FontSize="15.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <ui:Button Content="Deep Audit"
+                               Command="{Binding RunDeepAuditCommand}"
+                               Style="{StaticResource OmiCompactButtonStyle}"
+                               Appearance="Primary"
+                               ToolTip="Scan Click-to-Run state, 14 Office telemetry keys, legacy MSI remnants, and ODT/OMI temp clutter."
+                               Margin="0,0,5,0" />
+                    <ui:Button Content="Update Office"
+                               Command="{Binding UpdateOfficeCommand}"
+                               Style="{StaticResource OmiCompactButtonStyle}"
+                               ToolTip="Run OfficeC2RClient.exe /update user to update the installed Office build in place."
+                               Margin="0,0,5,0" />
+                    <ui:Button Content="Harden Privacy"
+                               Command="{Binding FixTelemetryDriftCommand}"
+                               Style="{StaticResource OmiCompactButtonStyle}"
+                               ToolTip="Re-apply HKCU and HKLM Office telemetry hardening and disable Office telemetry scheduled tasks."
+                               Margin="0,0,5,0" />
+                    <ui:Button Content="Clean Clutter"
+                               Command="{Binding CleanClutterCommand}"
+                               Style="{StaticResource OmiCompactButtonStyle}"
+                               ToolTip="Safely delete ODT/OMI temporary working directories in %TEMP% (also clears cached setup.exe in Developer Mode)." />
+                </StackPanel>
+            </DockPanel>
+
+            <!-- 4 Colorful Windows 10 KPI Tiles -->
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="6" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="6" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="6" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="{StaticResource OmiBlueBrush}" CornerRadius="4" Padding="9,7"
+                        ToolTip="Current Microsoft Office Click-to-Run product detected in Windows Registry.">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource OmiCheckIconGeometry}" Fill="White" Width="11" Height="11" Stretch="Uniform" Margin="0,0,5,0" />
+                            <TextBlock Text="OFFICE SUITE" Foreground="#DDFFFFFF" FontSize="9.5" FontWeight="Bold" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding ProductSummary}" Foreground="White" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
+                        <TextBlock Text="{Binding ArchitectureSummary}" Foreground="#DDFFFFFF" FontSize="10.5" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Background="{StaticResource OmiTealBrush}" CornerRadius="4" Padding="9,7"
+                        ToolTip="Active Click-to-Run update channel and build version currently reported by Office.">
+                    <StackPanel>
+                        <TextBlock Text="CHANNEL &amp; BUILD" Foreground="#DDFFFFFF" FontSize="9.5" FontWeight="Bold" />
+                        <TextBlock Text="{Binding ChannelSummary}" Foreground="White" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
+                        <TextBlock Text="{Binding VersionSummary}" Foreground="#DDFFFFFF" FontSize="10.5" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="4" Background="{StaticResource OmiSuccessBrush}" CornerRadius="4" Padding="9,7"
+                        ToolTip="0–100 score: 80 pts from 14 HKCU/HKLM privacy settings, 10 pts hosts block, 5 pts zero legacy MSI, 5 pts zero temp clutter.">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource OmiShieldIconGeometry}" Fill="White" Width="11" Height="11" Stretch="Uniform" Margin="0,0,5,0" />
+                            <TextBlock Text="PRIVACY SCORE" Foreground="#DDFFFFFF" FontSize="9.5" FontWeight="Bold" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding PrivacyScore, StringFormat={}{0} / 100}" Foreground="White" FontSize="13" FontWeight="Bold" Margin="0,2,0,0" />
+                        <ProgressBar Minimum="0" Maximum="100" Value="{Binding PrivacyScore}" Height="4" Margin="0,3,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="6" Background="{StaticResource OmiPurpleBrush}" CornerRadius="4" Padding="9,7"
+                        ToolTip="Hardened telemetry registry count and cleanable ODT/OMI temporary footprint.">
+                    <StackPanel>
+                        <TextBlock Text="HYGIENE &amp; DRIFT" Foreground="#DDFFFFFF" FontSize="9.5" FontWeight="Bold" />
+                        <TextBlock Text="{Binding TelemetrySummary}" Foreground="White" FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
+                        <TextBlock Text="{Binding CleanableSummary}" Foreground="#DDFFFFFF" FontSize="10.5" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <controls:OptionCard Grid.Column="0"
+                                     Header="{Binding InstallStatusText}"
+                                     Description="Click-to-Run detection &amp; MSI remnant summary."
+                                     AccentBrush="{StaticResource OmiBlueBrush}"
+                                     BoxBackground="{StaticResource OmiBlueBoxBg}"
+                                     BoxBorderBrush="{StaticResource OmiBlueBoxBorder}"
+                                     ToolTip="Reads HKLM\\SOFTWARE\\Microsoft\\Office\\ClickToRun\\Configuration and Uninstall keys for legacy MSI entries.">
+                    <controls:OptionCard.CardContent>
+                        <StackPanel>
+                            <TextBlock Text="{Binding ProductSummary, StringFormat=Product: {0}}" FontSize="11.5" Margin="0,1" />
+                            <TextBlock Text="{Binding ChannelSummary, StringFormat=Channel: {0}}" FontSize="11.5" Margin="0,1" />
+                            <TextBlock Text="{Binding LegacyMsiSummary, StringFormat=Legacy MSI: {0}}" FontSize="11.5" Margin="0,1" />
+                        </StackPanel>
+                    </controls:OptionCard.CardContent>
+                </controls:OptionCard>
+
+                <controls:OptionCard Grid.Column="2"
+                                     Header="Audit Recommendations"
+                                     Description="{Binding ActionMessage}"
+                                     AccentBrush="{StaticResource OmiWarningBrush}"
+                                     BoxBackground="{StaticResource OmiOrangeBoxBg}"
+                                     BoxBorderBrush="{StaticResource OmiOrangeBoxBorder}"
+                                     ToolTip="Actionable findings from the latest Deep Audit scan.">
+                    <controls:OptionCard.CardContent>
+                        <ItemsControl ItemsSource="{Binding Recommendations}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding StringFormat=• {0}}" FontSize="11.5" TextWrapping="Wrap" Margin="0,1.5" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </controls:OptionCard.CardContent>
+                </controls:OptionCard>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

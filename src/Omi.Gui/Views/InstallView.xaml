@@ -1,0 +1,178 @@
+<Page x:Class="Omi.Gui.Views.InstallView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:Omi.Gui.Controls"
+      Title="Install">
+    <Page.InputBindings>
+        <KeyBinding Key="Return" Modifiers="Control" Command="{Binding RunInstallCommand}" />
+    </Page.InputBindings>
+
+    <ScrollViewer Padding="10">
+        <StackPanel>
+            <DockPanel Margin="0,0,0,6">
+                <TextBlock Text="Install Office" FontSize="15.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <ui:Button Content="Barebones"
+                               Command="{Binding SelectPresetCommand}"
+                               CommandParameter="barebones"
+                               Style="{StaticResource OmiChipButtonStyle}"
+                               ToolTip="Select Word, Excel, PowerPoint, OneNote, and Outlook only; exclude Access, Bing, Groove, Lync, OneDrive, Publisher, Teams."
+                               Margin="0,0,5,0" />
+                    <ui:Button Content="Full Suite"
+                               Command="{Binding SelectPresetCommand}"
+                               CommandParameter="full"
+                               Style="{StaticResource OmiChipButtonStyle}"
+                               ToolTip="Install full Office suite while excluding Bing and Teams by default."
+                               Margin="0,0,5,0" />
+                    <ui:Button Content="Custom"
+                               Command="{Binding SelectPresetCommand}"
+                               CommandParameter="custom"
+                               Style="{StaticResource OmiChipButtonStyle}"
+                               ToolTip="Select all 12 Office components so you can pick exact tiles below." />
+                </StackPanel>
+            </DockPanel>
+
+            <controls:OptionCard Header="Suite &amp; Privacy Configuration"
+                                 Description="Choose Office edition, channel, architecture, language, and telemetry strip."
+                                 AccentBrush="{StaticResource OmiBlueBrush}"
+                                 BoxBackground="{StaticResource OmiBlueBoxBg}"
+                                 BoxBorderBrush="{StaticResource OmiBlueBoxBorder}">
+                <controls:OptionCard.CardContent>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Product" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,2" />
+                            <ComboBox ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}" DisplayMemberPath="DisplayName" Margin="0,0,0,5"
+                                      ToolTip="Target Office Click-to-Run SKU (Microsoft 365, Office 2016–2024 Retail/LTSC Volume, Visio, or Project)." />
+                            <TextBlock Text="Architecture" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,2" />
+                            <ComboBox ItemsSource="{Binding Architectures}" SelectedItem="{Binding SelectedArch}"
+                                      ToolTip="Office client edition: 64-bit (recommended on modern Windows) or 32-bit for legacy add-ins." />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Update Channel" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,2" />
+                            <ComboBox ItemsSource="{Binding Channels}" SelectedItem="{Binding SelectedChannel}" DisplayMemberPath="DisplayName" Margin="0,0,0,5"
+                                      ToolTip="Microsoft Click-to-Run update ring (enable Developer Mode in titlebar for Dogfood &amp; internal channels)." />
+                            <TextBlock Text="Languages" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,2" />
+                            <ComboBox ItemsSource="{Binding LanguageSuggestions}" Text="{Binding LanguagesText, UpdateSourceTrigger=PropertyChanged}" IsEditable="True"
+                                      ToolTip="Comma-separated BCP-47 language tags (e.g. en-us,MatchOS). MatchOS tracks the Windows display language." />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Privacy Optimization" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,2" />
+                            <ComboBox ItemsSource="{Binding OptimizationModes}" SelectedItem="{Binding SelectedOptimization}" Margin="0,0,0,5"
+                                      ToolTip="Post-install telemetry strip: None (skip), Standard (HKCU + 8 tasks), or Aggressive (HKCU + HKLM + 8 tasks + hosts block)." />
+                            <CheckBox Content="Remove legacy MSI Office"
+                                      IsChecked="{Binding RemoveMsi}"
+                                      FontSize="11"
+                                      Margin="0,5,0,0"
+                                      ToolTip="Emit &lt;RemoveMSI /&gt; in configuration.xml so ODT removes older MSI Office installations before Click-to-Run setup." />
+                        </StackPanel>
+                    </Grid>
+                </controls:OptionCard.CardContent>
+            </controls:OptionCard>
+
+            <controls:OptionCard Header="Applications (click tiles to include or exclude)"
+                                 Description="{Binding ExcludeAppsSummary}"
+                                 AccentBrush="{StaticResource OmiTealBrush}"
+                                 BoxBackground="{StaticResource OmiTealBoxBg}"
+                                 BoxBorderBrush="{StaticResource OmiTealBoxBorder}">
+                <controls:OptionCard.CardContent>
+                    <ItemsControl ItemsSource="{Binding AppTiles}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <controls:AppTile />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </controls:OptionCard.CardContent>
+            </controls:OptionCard>
+
+            <!-- Developer-only ODT flags hidden unless Developer Mode is active -->
+            <controls:OptionCard Header="Developer Install Options"
+                                 Description="Advanced ODT overrides (visible in Developer Mode)."
+                                 AccentBrush="{StaticResource OmiWarningBrush}"
+                                 BoxBackground="{StaticResource OmiOrangeBoxBg}"
+                                 BoxBorderBrush="{StaticResource OmiOrangeBoxBorder}"
+                                 Visibility="{Binding Shell.IsDeveloperMode, Converter={StaticResource BoolToVis}}">
+                <controls:OptionCard.CardContent>
+                    <StackPanel>
+                        <Grid Margin="0,0,0,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Offline Cache Path" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,2" />
+                                <ui:TextBox Text="{Binding FromCacheDirectory, UpdateSourceTrigger=PropertyChanged}"
+                                            PlaceholderText="Optional local source path"
+                                            ToolTip="Install offline from an existing ODT download folder without hitting Microsoft CDN." />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Target Build Version Pin" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,2" />
+                                <ui:TextBox Text="{Binding TargetVersion, UpdateSourceTrigger=PropertyChanged}"
+                                            PlaceholderText="Optional (e.g. 16.0.17928.20156)"
+                                            ToolTip="Pin ODT Version attribute to a specific 16.0.xxxx.yyyy build number." />
+                            </StackPanel>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal">
+                            <CheckBox Content="Enable automatic updates"
+                                      IsChecked="{Binding UpdatesEnabled}"
+                                      FontSize="11"
+                                      Margin="0,0,14,0"
+                                      ToolTip="Emit &lt;Updates Enabled=&quot;TRUE&quot; /&gt; in configuration.xml so Office receives channel updates." />
+                            <CheckBox Content="Pin icons to taskbar"
+                                      IsChecked="{Binding PinIconsToTaskbar}"
+                                      FontSize="11"
+                                      ToolTip="Emit PinIconsToTaskbar=&quot;TRUE&quot; property in ODT configuration.xml." />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:OptionCard.CardContent>
+            </controls:OptionCard>
+
+            <controls:ProgressRing Event="{Binding LatestProgress}" Margin="0,0,0,6" />
+
+            <DockPanel>
+                <TextBlock Text="{Binding StatusMessage}" FontSize="11.5" VerticalAlignment="Center" Opacity="0.85" TextWrapping="Wrap" MaxWidth="360" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <ui:Button Content="Download Only"
+                               Command="{Binding RunDownloadOnlyCommand}"
+                               Style="{StaticResource OmiCompactButtonStyle}"
+                               Visibility="{Binding Shell.IsDeveloperMode, Converter={StaticResource BoolToVis}}"
+                               ToolTip="Download the Office payload to the configured Cache Directory without installing."
+                               Margin="0,0,5,0" />
+                    <ui:Button Content="Dry-Run"
+                               Command="{Binding RunDryRunCommand}"
+                               Style="{StaticResource OmiCompactButtonStyle}"
+                               Visibility="{Binding Shell.IsDeveloperMode, Converter={StaticResource BoolToVis}}"
+                               ToolTip="Run pre-flight and generate ODT configuration.xml without downloading or installing."
+                               Margin="0,0,5,0" />
+                    <ui:Button Content="Pre-flight"
+                               Command="{Binding CheckPreflightCommand}"
+                               Style="{StaticResource OmiCompactButtonStyle}"
+                               ToolTip="Check running Office processes, target architecture, disk space, and Microsoft CDN reachability."
+                               Margin="0,0,5,0" />
+                    <ui:Button Content="Install (Ctrl+Enter)"
+                               Command="{Binding RunInstallCommand}"
+                               Style="{StaticResource OmiCompactButtonStyle}"
+                               Appearance="Primary"
+                               ToolTip="Validate pre-flight, download payload (or use offline cache), run ODT setup, and apply selected privacy optimization." />
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

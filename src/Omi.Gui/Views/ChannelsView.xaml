@@ -1,0 +1,58 @@
+<Page x:Class="Omi.Gui.Views.ChannelsView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:Omi.Gui.Controls"
+      Title="Channels">
+    <ScrollViewer Padding="10">
+        <StackPanel>
+            <TextBlock Text="Update Channels &amp; In-Place Update" FontSize="15.5" FontWeight="SemiBold" Margin="0,0,0,6" />
+
+            <controls:OptionCard Header="{Binding CurrentChannelText, StringFormat=Current Channel: {0}}"
+                                 Description="{Binding CurrentChannelGuid, StringFormat=UpdateChannelId: {0}}"
+                                 AccentBrush="{StaticResource OmiTealBrush}"
+                                 BoxBackground="{StaticResource OmiTealBoxBg}"
+                                 BoxBorderBrush="{StaticResource OmiTealBoxBorder}">
+                <controls:OptionCard.CardContent>
+                    <StackPanel>
+                        <TextBlock Text="Target Channel (enable Developer Mode for Dogfood / Internal rings)"
+                                   FontSize="11" FontWeight="SemiBold" Margin="0,0,0,3" />
+                        <ComboBox ItemsSource="{Binding Channels}" SelectedItem="{Binding SelectedChannel}" DisplayMemberPath="DisplayName"
+                                  ToolTip="Select the Click-to-Run update channel to switch to (updates both UpdateChannel and UpdateChannelId registry keys)." />
+                        <StackPanel Visibility="{Binding Shell.IsDeveloperMode, Converter={StaticResource BoolToVis}}"
+                                    Margin="0,7,0,0">
+                            <TextBlock Text="Developer Option — Pin Target Build Version (for Update Office Now)"
+                                       FontSize="11" FontWeight="SemiBold" Margin="0,0,0,3" />
+                            <DockPanel>
+                                <CheckBox Content="Silent (no Office UI)"
+                                          IsChecked="{Binding SilentUpdate}"
+                                          FontSize="11"
+                                          VerticalAlignment="Center"
+                                          DockPanel.Dock="Right"
+                                          Margin="8,0,0,0"
+                                          ToolTip="Passes displaylevel=false to OfficeC2RClient.exe so the Office updater runs silently in the background." />
+                                <ui:TextBox Text="{Binding TargetBuildVersion, UpdateSourceTrigger=PropertyChanged}"
+                                            PlaceholderText="Latest on current channel (or e.g. 16.0.17928.20156)"
+                                            ToolTip="Optional Office build version passed via updatetoversion= to OfficeC2RClient.exe." />
+                            </DockPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </controls:OptionCard.CardContent>
+            </controls:OptionCard>
+
+            <DockPanel>
+                <TextBlock Text="{Binding StatusMessage}" FontSize="11.5" VerticalAlignment="Center" Opacity="0.85" TextWrapping="Wrap" MaxWidth="340" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <ui:Button Content="Refresh" Command="{Binding RefreshCommand}" Style="{StaticResource OmiCompactButtonStyle}"
+                               ToolTip="Re-read UpdateChannel and UpdateChannelId from Click-to-Run registry."
+                               Margin="0,0,5,0" />
+                    <ui:Button Content="Update Office Now" Command="{Binding UpdateNowCommand}" Style="{StaticResource OmiCompactButtonStyle}"
+                               ToolTip="Trigger OfficeC2RClient.exe /update user to update the installed Office build in place."
+                               Margin="0,0,5,0" />
+                    <ui:Button Content="Switch Channel" Command="{Binding SwitchChannelCommand}" Style="{StaticResource OmiCompactButtonStyle}" Appearance="Primary"
+                               ToolTip="Write target channel &amp; GUID to registry, trigger OfficeC2RClient.exe, and verify the registry values." />
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

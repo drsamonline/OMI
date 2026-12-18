@@ -1,0 +1,30 @@
+<Page x:Class="Omi.Gui.Views.LogView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="Log">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="Developer Run Log" FontSize="15.5" FontWeight="SemiBold" Margin="0,0,0,4" />
+        <Border Grid.Row="1" CornerRadius="4" BorderThickness="1" BorderBrush="{StaticResource OmiBlueBoxBorder}" Background="{StaticResource OmiBlueBoxBg}" Padding="7,4" Margin="0,0,0,6">
+            <TextBlock Text="{Binding LogFilePath}" FontFamily="Consolas" FontSize="10.5" Opacity="0.85" TextTrimming="CharacterEllipsis"
+                       ToolTip="Active structured session log file written by LogService." />
+        </Border>
+        <TextBox Grid.Row="2" Text="{Binding LogContent, Mode=OneWay}" IsReadOnly="True"
+                 FontFamily="Consolas" FontSize="11" VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Auto" AcceptsReturn="True" Margin="0,0,0,6"
+                 ToolTip="Timestamped log entries from the active OMI GUI session." />
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <ui:Button Content="Refresh" Command="{Binding RefreshCommand}" Style="{StaticResource OmiCompactButtonStyle}"
+                       ToolTip="Reload the latest entries from the active log file."
+                       Margin="0,0,5,0" />
+            <ui:Button Content="Open Folder" Command="{Binding OpenInExplorerCommand}" Style="{StaticResource OmiCompactButtonStyle}"
+                       ToolTip="Open %LOCALAPPDATA%\OMI\logs in Windows Explorer." />
+        </StackPanel>
+    </Grid>
+</Page>

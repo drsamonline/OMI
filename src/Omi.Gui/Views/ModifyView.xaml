@@ -1,0 +1,74 @@
+<Page x:Class="Omi.Gui.Views.ModifyView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:Omi.Gui.Controls"
+      Title="Modify">
+    <ScrollViewer Padding="10">
+        <StackPanel>
+            <TextBlock Text="Modify &amp; Uninstall" FontSize="15.5" FontWeight="SemiBold" Margin="0,0,0,6" />
+
+            <controls:OptionCard Header="In-Place Click-to-Run Modification"
+                                 Description="{Binding CurrentSummary}"
+                                 AccentBrush="{StaticResource OmiBlueBrush}"
+                                 BoxBackground="{StaticResource OmiBlueBoxBg}"
+                                 BoxBorderBrush="{StaticResource OmiBlueBoxBorder}">
+                <controls:OptionCard.CardContent>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Add Apps (CSV)" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,2" />
+                            <ui:TextBox Text="{Binding AddAppsText, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="e.g. Word,Excel"
+                                        ToolTip="Comma-separated ExcludeApp IDs to add to your existing Office install (e.g. Word,Excel,Publisher)." />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Remove Apps (CSV)" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,2" />
+                            <ui:TextBox Text="{Binding RemoveAppsText, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="e.g. Access,Teams"
+                                        ToolTip="Comma-separated ExcludeApp IDs to remove in place without full reinstall (e.g. Access,Teams,OneDrive)." />
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Target Channel (optional)" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,2" />
+                            <ComboBox ItemsSource="{Binding ChannelIds}"
+                                      Text="{Binding TargetChannel, UpdateSourceTrigger=PropertyChanged}"
+                                      IsEditable="True"
+                                      ToolTip="Optionally switch update channel alongside modifying apps (leave blank to keep current channel)." />
+                        </StackPanel>
+                    </Grid>
+                </controls:OptionCard.CardContent>
+            </controls:OptionCard>
+
+            <controls:OptionCard Header="Full Clean Uninstall (Danger Zone)"
+                                 Description="Removes all Click-to-Run Office products via ODT &lt;Remove All=&quot;TRUE&quot; /&gt; after confirmation."
+                                 AccentBrush="{StaticResource OmiDangerBrush}"
+                                 BoxBackground="{StaticResource OmiRedBoxBg}"
+                                 BoxBorderBrush="{StaticResource OmiRedBoxBorder}">
+                <controls:OptionCard.CardContent>
+                    <CheckBox Content="Clean ODT/OMI temp leftovers after full uninstall"
+                              IsChecked="{Binding CleanLeftoversAfterUninstall}"
+                              FontSize="11.5"
+                              ToolTip="Automatically remove temporary ODT/OMI working folders in %TEMP% once uninstall succeeds." />
+                </controls:OptionCard.CardContent>
+            </controls:OptionCard>
+
+            <DockPanel>
+                <TextBlock Text="{Binding StatusMessage}" FontSize="11.5" VerticalAlignment="Center" Opacity="0.85" TextWrapping="Wrap" MaxWidth="360" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <ui:Button Content="Refresh" Command="{Binding RefreshCommand}" Style="{StaticResource OmiCompactButtonStyle}"
+                               ToolTip="Re-read installed and excluded Office apps from Windows Registry."
+                               Margin="0,0,5,0" />
+                    <ui:Button Content="Apply Modify" Command="{Binding ApplyModifyCommand}" Style="{StaticResource OmiCompactButtonStyle}" Appearance="Primary"
+                               ToolTip="Apply the delta ODT configuration with automatic rollback if ODT setup fails."
+                               Margin="0,0,5,0" />
+                    <ui:Button Content="Uninstall Office" Command="{Binding UninstallAllCommand}" Style="{StaticResource OmiCompactButtonStyle}" Appearance="Danger"
+                               ToolTip="Uninstall all Microsoft Office Click-to-Run products on this PC (asks for confirmation)." />
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

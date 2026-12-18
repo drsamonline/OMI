@@ -1,0 +1,70 @@
+<Page x:Class="Omi.Gui.Views.TelemetryView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:Omi.Gui.Controls"
+      Title="Telemetry">
+    <ScrollViewer Padding="10">
+        <StackPanel>
+            <TextBlock Text="Privacy &amp; Telemetry Strip" FontSize="15.5" FontWeight="SemiBold" Margin="0,0,0,6" />
+
+            <controls:OptionCard Header="Recommended Privacy Protection"
+                                 Description="Disables Office 16.0 telemetry, feedback prompts, Connected Experiences, and 8 Office telemetry scheduled tasks."
+                                 AccentBrush="{StaticResource OmiPurpleBrush}"
+                                 BoxBackground="{StaticResource OmiPurpleBoxBg}"
+                                 BoxBorderBrush="{StaticResource OmiPurpleBoxBorder}">
+                <controls:OptionCard.CardContent>
+                    <CheckBox Content="Opt-in: schedule monthly 'OMI Reapply Telemetry' task (survives Office updates)"
+                              IsChecked="{Binding ScheduleMonthlyReapply}"
+                              Command="{Binding ToggleMonthlyReapplyCommand}"
+                              FontSize="11.5"
+                              ToolTip="Creates/deletes a monthly Windows Task Scheduler job running 'omi-cli telemetry apply --reapply --scope both' so Office updates cannot reset privacy settings." />
+                </controls:OptionCard.CardContent>
+            </controls:OptionCard>
+
+            <!-- Developer-only granular telemetry controls -->
+            <controls:OptionCard Header="Developer Telemetry Controls"
+                                 Description="Granular scope, task deletion, and hosts-file blocking (visible in Developer Mode)."
+                                 AccentBrush="{StaticResource OmiDangerBrush}"
+                                 BoxBackground="{StaticResource OmiRedBoxBg}"
+                                 BoxBorderBrush="{StaticResource OmiRedBoxBorder}"
+                                 Visibility="{Binding Shell.IsDeveloperMode, Converter={StaticResource BoolToVis}}">
+                <controls:OptionCard.CardContent>
+                    <StackPanel>
+                        <TextBlock Text="Registry &amp; Task Scope" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,2" />
+                        <ComboBox ItemsSource="{Binding Scopes}" SelectedItem="{Binding SelectedScope}" Margin="0,0,0,5"
+                                  ToolTip="User = HKCU keys only; Machine = HKLM policy keys + scheduled tasks; Both = HKCU + HKLM + tasks." />
+                        <CheckBox Content="Delete Office telemetry scheduled tasks instead of disabling them"
+                                  IsChecked="{Binding DeleteTasks}" FontSize="11.5" Margin="0,2"
+                                  ToolTip="Permanently deletes the 8 Office telemetry/inventory tasks instead of disabling them." />
+                        <CheckBox Content="Aggressive: append delimited # OMI-BEGIN / # OMI-END telemetry block to hosts"
+                                  IsChecked="{Binding HostsBlock}" FontSize="11.5" Margin="0,2,0,5"
+                                  ToolTip="Blocks 8 Microsoft telemetry endpoints in Windows hosts file inside # OMI-BEGIN / # OMI-END markers (prompts for confirmation)." />
+                        <TextBlock Text="Managed Scheduled Tasks (plan.md §5.5)" FontSize="11" FontWeight="SemiBold" Margin="0,2" />
+                        <ItemsControl ItemsSource="{Binding ManagedTasks}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="10.5" Opacity="0.82" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </controls:OptionCard.CardContent>
+            </controls:OptionCard>
+
+            <DockPanel Margin="0,4,0,0">
+                <TextBlock Text="{Binding StatusMessage}" FontSize="11.5" VerticalAlignment="Center" Opacity="0.85" TextWrapping="Wrap" MaxWidth="350" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <ui:Button Content="Revert" Command="{Binding RevertCommand}" Style="{StaticResource OmiCompactButtonStyle}"
+                               ToolTip="Restore HKCU values, reset HKLM policy DWORDs to 0, re-enable scheduled tasks, and strip # OMI-BEGIN hosts block."
+                               Margin="0,0,5,0" />
+                    <ui:Button Content="Reapply" Command="{Binding ReapplyCommand}" Style="{StaticResource OmiCompactButtonStyle}"
+                               ToolTip="Idempotently re-apply telemetry hardening after an Office update."
+                               Margin="0,0,5,0" />
+                    <ui:Button Content="Apply Privacy Strip" Command="{Binding ApplyCommand}" Style="{StaticResource OmiCompactButtonStyle}" Appearance="Primary"
+                               ToolTip="Apply the selected Office 16.0 telemetry and privacy hardening settings now." />
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
