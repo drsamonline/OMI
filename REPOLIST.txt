@@ -1,0 +1,21 @@
+THIS IS THE LIST OF REPOS FROM WHERE U CAN TAKE CODE AND INSPIRATON
+
+https://github.com/MaximeriX/SimpleOfficeInstaller
+
+https://github.com/farag2/Install-Office
+
+https://github.com/yerongai/office-tool
+
+https://github.com/sparklydune-dev/microsoft-office-premium-desktop
+
+https://github.com/OffiC2R/Office-Installer
+
+https://github.com/90zm/OfficeToolPlus
+
+https://github.com/TRAFI445/Office-Tool-Plus-Pro-Workstation
+
+https://github.com/Gorniaky/Office-2021-Online-Installer
+
+https://github.com/MaximeriX/BatchOfficeInstaller
+
+https://github.com/asheroto/Deploy-Office
