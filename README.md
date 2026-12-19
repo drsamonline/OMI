@@ -1,5 +1,11 @@
 # office-micro-installer (OMI)
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="OMI: Offline-first, open source - no account, no telemetry." width="100%">
+</p>
+<!-- visual:end -->
+
 Modular **Microsoft Office Click-to-Run (C2R)** installer, in-place modifier, channel switcher, and idempotent telemetry/privacy optimizer for Windows 10 (1809+) and Windows 11, built on **.NET 8 / C# 12**.
 
 Ships three deliverables from one shared core:
